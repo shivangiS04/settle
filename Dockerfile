@@ -19,5 +19,5 @@ ENV NEXT_PUBLIC_AG_GRID_LICENSE=$NEXT_PUBLIC_AG_GRID_LICENSE
 RUN node scripts/use-postgres.mjs && npx prisma generate && npm run build
 
 EXPOSE 3000
-# Sync schema to Postgres, seed only if the DB is empty (safe on every boot), then serve.
-CMD ["sh", "-c", "npx prisma db push --skip-generate && npm run seed && npx next start -p ${PORT:-3000}"]
+# scripts/start.sh: retrying schema sync + seed (non-fatal), then exec next start with graceful SIGTERM.
+CMD ["sh", "scripts/start.sh"]
